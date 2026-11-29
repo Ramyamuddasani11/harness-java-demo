@@ -76,6 +76,7 @@ pipeline:
               curl -v http://localhost:8080/hello\r
 
               kill \"$APP_PID\" 2>/dev/null || true"
+            shell: bash
           id: Run_Application
       platform:
         os: linux
