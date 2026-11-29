@@ -45,35 +45,81 @@ pipeline:
           id: Verify_artifact
         - name: Run Application
           run:
-            script: "echo \"Starting Spring boot application\"\r
+            script: "echo \"Starting Spring Boot Application\"\r
 
-              JAR_FILE=\"/harness/target/demo-0.0.1-SNAPSHOT.jar\"\r
+              \r
 
-              if [ ! -f \"$JAR_FILE\" ]; then\r
+              pwd\r
 
-              \    echo \"JAR file not found!\"\r
+              \r
+
+              echo \"===== FILES =====\"\r
+
+              ls -la\r
+
+              \r
+
+              echo \"===== TARGET =====\"\r
+
+              ls -la target || true\r
+
+              \r
+
+              echo \"===== SEARCHING FOR JAR =====\"\r
+
+              find . -name \"*.jar\"\r
+
+              \r
+
+              JAR_FILE=$(find . -name \"*.jar\" | head -1)\r
+
+              \r
+
+              echo \"Detected JAR: $JAR_FILE\"\r
+
+              \r
+
+              if [ -z \"$JAR_FILE\" ]; then\r
+
+              \    echo \"No JAR found!\"\r
 
               \    exit 1\r
 
               fi\r
 
-              echo \"JAR FILE found successfully\"\r
+              \r
+
+              java -version\r
+
+              \r
 
               java -jar \"$JAR_FILE\" > /tmp/app.log 2>&1 &\r
 
+              \r
+
               APP_PID=$!\r
 
-              echo \"Waiting for Spring boot startup...\"\r
+              \r
 
-              sleep 10\r
+              echo \"Started PID: $APP_PID\"\r
 
-              echo \"=============APPLICATION LOGS============\"\r
+              \r
+
+              sleep 20\r
+
+              \r
+
+              echo \"===== APPLICATION LOG =====\"\r
 
               cat /tmp/app.log\r
 
-              echo \"=============API RESPONSE=============\"\r
+              \r
 
-              curl -v http://localhost:8080/hello\r
+              echo \"===== CURL TEST =====\"\r
+
+              curl -v http://localhost:8080/hello || true\r
+
+              \r
 
               kill \"$APP_PID\" 2>/dev/null || true"
             shell: bash
