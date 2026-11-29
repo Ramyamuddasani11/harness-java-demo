@@ -53,39 +53,27 @@ pipeline:
 
               \r
 
-              echo \"===== FILES =====\"\r
+              echo \"===== TARGET DIRECTORY =====\"\r
 
-              ls -la\r
-
-              \r
-
-              echo \"===== TARGET =====\"\r
-
-              ls -la target || true\r
+              ls -la target\r
 
               \r
 
-              echo \"===== SEARCHING FOR JAR =====\"\r
-
-              find . -name \"*.jar\"\r
+              JAR_FILE=\"target/demo-0.0.1-SNAPSHOT.jar\"\r
 
               \r
 
-              JAR_FILE=$(find . -name \"*.jar\" | head -1)\r
+              if [ ! -f \"$JAR_FILE\" ]; then\r
 
-              \r
-
-              echo \"Detected JAR: $JAR_FILE\"\r
-
-              \r
-
-              if [ -z \"$JAR_FILE\" ]; then\r
-
-              \    echo \"No JAR found!\"\r
+              \    echo \"JAR file not found!\"\r
 
               \    exit 1\r
 
               fi\r
+
+              \r
+
+              echo \"JAR file found successfully\"\r
 
               \r
 
@@ -101,27 +89,37 @@ pipeline:
 
               \r
 
-              echo \"Started PID: $APP_PID\"\r
+              echo \"Started Application PID: $APP_PID\"\r
 
               \r
 
-              sleep 20\r
+              echo \"Waiting for Spring Boot startup...\"\r
+
+              sleep 30\r
 
               \r
 
-              echo \"===== APPLICATION LOG =====\"\r
+              echo \"===== APPLICATION LOGS =====\"\r
+
+              \r
 
               cat /tmp/app.log\r
 
               \r
 
-              echo \"===== CURL TEST =====\"\r
-
-              curl -v http://localhost:8080/hello || true\r
+              echo \"===== API RESPONSE =====\"\r
 
               \r
 
-              kill \"$APP_PID\" 2>/dev/null || true"
+              curl -v http://localhost:8080/hello\r
+
+              \r
+
+              kill \"$APP_PID\" 2>/dev/null || true\r
+
+              \r
+
+              echo \"Application stopped\""
             shell: bash
           id: Run_Application
       platform:
