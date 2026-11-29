@@ -43,15 +43,8 @@ pipeline:
             container:
               image: maven:3.9.6-eclipse-temurin-17
           id: Verify_artifact
-      platform:
-        os: linux
-        arch: amd64
-    - name: Run Application
-      id: Run_Application
-      steps:
         - name: Run Application
           run:
-            shell: bash
             script: "echo \"Starting Spring boot application\"\r
 
               JAR_FILE=\"/harness/target/demo-0.0.1-SNAPSHOT.jar\"\r
@@ -84,6 +77,9 @@ pipeline:
 
               kill \"$APP_PID\" 2>/dev/null || true"
           id: Run_Application
+      platform:
+        os: linux
+        arch: amd64
     - name: Deploy_Dev
       id: Deploy_Dev
       steps:
