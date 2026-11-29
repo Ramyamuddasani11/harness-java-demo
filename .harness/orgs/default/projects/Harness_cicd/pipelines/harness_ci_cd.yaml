@@ -46,6 +46,50 @@ pipeline:
       platform:
         os: linux
         arch: amd64
+    - name: Run Application
+      id: Run_Application
+      steps:
+        - name: Run Application
+          run:
+            shell: bash
+            script: "echo \"Starting Spring boot application\"\r
+
+              JAR_FILE=$(find target -maxdepth 1 -name \"*.jar\" | head -n 1)\r
+
+              if [ -z \"$JAR_FILE\" ]; then\r
+
+              \    echo \"JAR file not found!\"\r
+
+              \    exit 1\r
+
+              fi\r
+
+              java -jar \"$JAR_FILE\" > app.log 2>&1 &\r
+
+              APP_PID=$!\r
+
+              echo \"Waiting for Spring boot startup...\"\r
+
+              for i in {1..30}; do\r
+
+              \    if curl -s http://localhost:8080/hello > response.txt; then\r
+
+              \        break\r
+
+              \    fi\r
+
+              \    sleep 2\r
+
+              done\r
+
+              echo \"=============APPLICATION LOGS============\"\r
+
+              cat app.logecho \"===============API RESPONSE==============\"\r
+
+              cat response.txt\r
+
+              kill $APP_PID 2>/dev/null || true"
+          id: Run_Application
     - name: Deploy_Dev
       id: Deploy_Dev
       steps:
