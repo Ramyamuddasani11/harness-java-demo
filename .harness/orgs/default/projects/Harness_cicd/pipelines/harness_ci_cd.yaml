@@ -68,8 +68,36 @@ pipeline:
 
               exit 0"
           id: Deploy_application
-    - name: QA-approval
-      id: QA_approval
+    - name: Deploy-QA
+      id: Deploy_QA
+      steps:
+        - name: Deploy_QA
+          run:
+            shell: bash
+            script: "echo \"=================================\"\r
+
+              echo \"DEPLOYING TO QA\"\r
+
+              echo \"=================================\"\r
+
+              echo \"Application deployed successfully\"\r
+
+              echo \"=================================\"\r
+
+              exit 0"
+          id: Deploy_QA
+    - name: QA-validation
+      id: QA_validation
+      steps:
+        - name: QA-validation
+          run:
+            shell: bash
+            script: "echo \"Running QA validation\"\r
+
+              echo \"Health check passed\""
+          id: QA_validation
+    - name: QA Approval
+      id: QA_Approval
       steps:
         - name: QA-approval
           approval:
@@ -85,29 +113,3 @@ pipeline:
               inputs: {}
             uses: harness
           id: QA_approval
-    - name: Deploy-QA
-      id: Deploy_QA
-      steps:
-        - name: Deploy_QA
-          run:
-            shell: bash
-            script: "echo \"=================================\"\r
-
-              echo \"DEPLOYING TO QA\"\r
-
-              echo \"=================================\"\r
-
-              echo \"Application deployed successfully\"\r
-
-              echo \"=================================\""
-          id: Deploy_QA
-    - name: QA-validation
-      id: QA_validation
-      steps:
-        - name: QA-validation
-          run:
-            shell: bash
-            script: "echo \"Running QA validation\"\r
-
-              echo \"Health check passed\""
-          id: QA_validation
