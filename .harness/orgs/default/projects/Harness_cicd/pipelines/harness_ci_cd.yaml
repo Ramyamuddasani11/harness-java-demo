@@ -52,7 +52,7 @@ pipeline:
               repo: muddasaniramya/harness-java-demo
               tags:
                 - latest
-              dockerfile: https://github.com/Ramyamuddasani11/harness-java-demo/blob/main/Dockerfile
+              dockerfile: Dockerfile
               context: .
       platform:
         os: linux
