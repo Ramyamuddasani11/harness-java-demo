@@ -43,6 +43,17 @@ pipeline:
             container:
               image: maven:3.9.6-eclipse-temurin-17
           id: Verify_artifact
+        - name: Docker build
+          id: Docker_build
+          build:
+            uses: buildAndPushToDocker
+            with:
+              connector: Dockerhub_connector
+              repo: muddasaniramya/harness-java-demo
+              tags:
+                - latest
+              dockerfile: https://github.com/Ramyamuddasani11/harness-java-demo/blob/main/Dockerfile
+              context: .
       platform:
         os: linux
         arch: amd64
